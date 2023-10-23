@@ -6,7 +6,7 @@ Quality check will be performed on the raw fastq file and 8 htm files will be sa
 - SampleName_raw_Non_weightedHistogramReadlength.html  
 - SampleName_raw_Non_weightedLogTransformed_HistogramReadlength.html  
 - SampleName_raw_WeightedHistogramReadlength.html  
-- SampleName_raw_WeightedLogTransformed_HistogramReadlength.html [[/images/MT483_raw_WeightedHistogramReadlength.html]]  
+- SampleName_raw_WeightedLogTransformed_HistogramReadlength.html [[images/MT483_raw_WeightedHistogramReadlength.html]]  
 - SampleName_raw_Yield_By_Length.html  
 
 A preprocessed fastq file will be saved in the **preprocessing** output directory which will minimally have its read names trimmed after the first whitespace, for compatiblity purposes with all downstream tools. This fastq file might be additionally trimmed of adapters and/or filtered based on quality and length (if PoreChopABI and/or Chopper were run).  
