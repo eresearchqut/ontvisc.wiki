@@ -2,6 +2,8 @@
 Quality check will be performed on the raw fastq file using [NanoPlot](https://github.com/wdecoster/NanoPlot) which it a tool that can be used to produce general quality metrics e.g. quality score distribution, read lengths and other general stats. A SampleName_raw_NanoPlot-report.html file will be saved under the **nanoplot** folder with the prefix **raw**. This report displays 6 plots as well as a table of summary statistics.  
 
 <p align="center"><img src="images/Example_Statistics.png" width="1000"></p>
+
+Example of output plots:
 <p align="center"><img src="images/Example_raw_WeightedHistogramReadlength.png" width="500"></p>
 <p align="center"><img src="images/Example_LengthvsQualityScatterPlot.png" width="500"></p>
 
