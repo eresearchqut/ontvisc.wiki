@@ -15,7 +15,7 @@ After adapter trimming, a Chopper log file will be saved under the **preprocessi
 
 If adapter trimming and/or quality/lemngth trimming is performed, a second quality check will be performed on the processsed fastq file and a NanoPlot-report.html file will be saved under the **nanoplot** folder with the prefix **filtered**.
 
-If host filtering of reads is preformed, an unaligned.fastq.gz file and an unaligned_reads_count.txt file listing the remainder read count will be saved under the **host_filtering** folder.
+If host filtering of reads is performed, an unaligned.fastq.gz file and an unaligned_reads_count.txt file listing the remainder read count will be saved under the **host_filtering** folder.
 
 If adapter trimming, the quality filtering and/or the host filtering options have been run, a QC report called **run_qc_report_YYYYMMDD-HHMMSS.txt** will be saved under the **qc_report** folder 
 
