@@ -1,5 +1,5 @@
 ## Preprocessing and host-filtering
-Quality check will be performed on the raw fastq file using [NanoPlot](https://github.com/wdecoster/NanoPlot) which it a tool that can be used to produce general quality metrics e.g. quality score distribution, read lengths and other general stats. A SampleName_raw_NanoPlot-report.html file will be saved under the **nanoplot** folder with the prefix **raw**. This report displays 6 plots as well as a table of summary statistics.  
+Quality check will be performed on the raw fastq file using [NanoPlot](https://github.com/wdecoster/NanoPlot) which it a tool that can be used to produce general quality metrics e.g. quality score distribution, read lengths and other general stats. A NanoPlot-report.html file will be saved under the **nanoplot** folder with the prefix **raw**. This report displays 6 plots as well as a table of summary statistics.  
 
 <p align="center"><img src="images/Example_Statistics.png" width="1000"></p>
 
@@ -13,15 +13,25 @@ After quality/length trimming, a PoreChopABI log will be saved under the **prepr
 
 After adapter trimming, a Chopper log file will be saved under the **preprocessing/chopper** folder.  
 
-A second quality check will be performed on the processsed fastq file and 8 htm files will be saved under the **nanoplot** folder with the prefix **filtered**.
+If adapter trimming and/or quality/lemngth trimming is performed, a second quality check will be performed on the processsed fastq file and a NanoPlot-report.html file will be saved under the **nanoplot** folder with the prefix **filtered**.
 
-A QC report called **run_qc_report_YYYYMMDD-HHMMSS.txt** will be saved under the **qc_report** folder if the adapter trimming, the quality filtering or the host filtering options have been run.
+If host filtering of reads is preformed, an unaligned.fastq.gz file and an unaligned_reads_count.txt file listing the remainder read count will be saved under the **host_filtering** folder.
 
+If adapter trimming, the quality filtering and/or the host filtering options have been run, a QC report called **run_qc_report_YYYYMMDD-HHMMSS.txt** will be saved under the **qc_report** folder 
+
+Example of report:
 
 | Sample| raw_reads | quality_filtered_reads | host_filtered_reads | percent_quality_filtered | percent_host_filtered | 
 | --- | --- | --- | --- | --- | --- |
 | MT010 | 315868 | 315081 | 200632 | 99.75 | 63.52 |
 
+## Read classification mode
+
+## De novo assembly mode
+
+## Clustering mode
+
+## Blast to reference mode
 
 ## Results folder structure
 ```
