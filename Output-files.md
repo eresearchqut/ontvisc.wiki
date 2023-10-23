@@ -13,7 +13,7 @@ A QC report called **run_qc_report_YYYYMMDD-HHMMSS.txt** will be saved under the
 
 
 | Sample| raw_reads | quality_filtered_reads | host_filtered_reads | percent_quality_filtered | percent_host_filtered | 
-| --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | MT010 | 315868 | 315081 | 200632 | 99.75 | 63.52 |
 
 
