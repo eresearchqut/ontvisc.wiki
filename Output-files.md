@@ -12,6 +12,12 @@ A second quality check will be performed on the processsed fastq file and 8 htm 
 A QC report called **run_qc_report_YYYYMMDD-HHMMSS.txt** will be saved under the **qc_report** folder if the adapter trimming, the quality filtering or the host filtering options have been run.
 
 
+
+| Sample| raw_reads | quality_filtered_reads | host_filtered_reads | percent_quality_filtered | percent_host_filtered
+| --- | --- | --- |
+| MT010 | 315868 | 315081 | 200632 | 99.75 | 63.52 |
+
+
 ## Results folder structure
 ```
 results
