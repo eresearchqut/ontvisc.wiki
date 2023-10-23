@@ -4,7 +4,7 @@
 # [Running the pipeline](https://github.com/maelyg/ontvisc/wiki/Running-the-pipeline)
 > [QC step](https://github.com/maelyg/ontvisc/wiki/QC-step)
 
-> [Preprocessing reads](https://github.com/maelyg/ontvisc/wiki/Pre-processing-reads)
+> [Preprocessing reads](https://github.com/maelyg/ontvisc/wiki/Preprocessing-reads)
 
 > [Filtering host reads](https://github.com/maelyg/ontvisc/wiki/Filtering-host-reads)
 
