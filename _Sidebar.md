@@ -1,5 +1,5 @@
 # [Introduction](https://github.com/maelyg/ontvisc/wiki)
-# [Pipeline summary](https://github.com/maelyg/ontvisc/wiki/Pipeline-summary)
+# [Pipeline overview](https://github.com/maelyg/ontvisc/wiki/Pipeline-overview)
 # [Installation](https://github.com/maelyg/ontvisc/wiki/Installation)
 # [Running the pipeline](https://github.com/maelyg/ontvisc/wiki/Running-the-pipeline)
 > [QC step](https://github.com/maelyg/ontvisc/wiki/QC-step)
