@@ -1,5 +1,15 @@
-## Preprocessing
-A preprocessed fastq file will be saved in the preprocessing *output* directory with read names trimmed after the first whitespace, for compatiblity purposes with all downstream tools. The same fastq file might be additionally trimmed of adapters and/or filtered based on quality and length.
+## Preprocessing and host-filtering
+Quality check will be performed on the raw fastq file and 8 htm files will be saved under the **nanoplot** folder with the prefix **raw** (SampleName_raw_LengthvsQualityScatterPlot_dot.html, SampleName_raw_NanoPlot-report.html, SampleName_raw_NanoStats.txt, SapleName_raw_Non_weightedHistogramReadlength.html,SampleName_raw_Non_weightedLogTransformed_HistogramReadlength.html, SampleName_raw_WeightedHistogramReadlength.html, SamleName_raw_WeightedLogTransformed_HistogramReadlength.html, SampleName_raw_Yield_By_Length.html).  
+
+A preprocessed fastq file will be saved in the **preprocessing** output directory which will minimally have its read names trimmed after the first whitespace, for compatiblity purposes with all downstream tools. This fastq file might be additionally trimmed of adapters and/or filtered based on quality and length (if PoreChopABI and/or Chopper were run).  
+
+After quality/length trimming, a PoreChopABI log will be saved under the **preprocessing/porechop** folder.  
+
+After adapter trimming, a Chopper log file will be saved under the **preprocessing/chopper** folder.  
+
+A second quality check will be performed on the processsed fastq file and 8 htm files will be saved under the **nanoplot** folder with the prefix **filtered**.
+
+A QC report called **run_qc_report_YYYYMMDD-HHMMSS.txt** will be saved under the **qc_report** folder if the adapter trimming, the quality filtering or the host filtering options have been run.
 
 
 ## Results folder structure

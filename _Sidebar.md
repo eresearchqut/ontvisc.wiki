@@ -6,7 +6,7 @@
 
 > [Preprocessing reads](https://github.com/maelyg/ontvisc/wiki/Preprocessing-reads)
 
-> [Filtering host reads](https://github.com/maelyg/ontvisc/wiki/Filtering-host-reads)
+> [Host read filtering](https://github.com/maelyg/ontvisc/wiki/Host-read-filtering)
 
 > [Read classification analysis mode](https://github.com/maelyg/ontvisc/wiki/Read-classification-analysis-mode)
 
