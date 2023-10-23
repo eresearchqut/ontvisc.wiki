@@ -11,7 +11,7 @@ Quality check will be performed on the raw fastq file and 8 htm files will be sa
 <p align="center"><img src="images/Example_raw_WeightedHistogramReadlength.png" width="500"></p>
 
 - SampleName_raw_Yield_By_Length.html  
-- SampleName_raw_NanoPlot-report.html displays the 7 plots as well as a table of summary statistics
+- SampleName_raw_NanoPlot-report.html displays the 6 plots as well as a table of summary statistics
 <p align="center"><img src="images/Example_Statistics.png" width="500"></p>
 
 A preprocessed fastq file will be saved in the **preprocessing** output directory which will minimally have its read names trimmed after the first whitespace, for compatiblity purposes with all downstream tools. This fastq file might be additionally trimmed of adapters and/or filtered based on quality and length (if PoreChopABI and/or Chopper were run).  
