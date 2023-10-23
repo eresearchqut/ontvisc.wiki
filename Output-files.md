@@ -1,9 +1,9 @@
 ```
-#Preprocessing
+## Preprocessing
 A preprocessed fastq file will be saved in the preprocessing *output* directory with read names trimmed after the first whitespace, for compatiblity purposes with all downstream tools. The same fastq file might be additionally trimmed of adapters and/or filtered based on quality and length.
 
 
-#Results folder structure
+## Results folder structure
 results
 ├── MT001
 │   ├── host_filtering
