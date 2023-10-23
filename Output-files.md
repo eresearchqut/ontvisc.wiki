@@ -13,7 +13,7 @@ After quality/length trimming, a PoreChopABI log will be saved under the **prepr
 
 After adapter trimming, a Chopper log file will be saved under the **preprocessing/chopper** folder.  
 
-If adapter trimming and/or quality/lemngth trimming is performed, a second quality check will be performed on the processsed fastq file and a NanoPlot-report.html file will be saved under the **nanoplot** folder with the prefix **filtered**.
+If adapter trimming and/or quality/length trimming is performed, a second quality check will be performed on the processsed fastq file and a NanoPlot-report.html file will be saved under the **nanoplot** folder with the prefix **filtered**.
 
 If host filtering of reads is performed, an unaligned.fastq.gz file and an unaligned_reads_count.txt file listing the remainder read count will be saved under the **host_filtering** folder.
 
