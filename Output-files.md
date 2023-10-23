@@ -1,19 +1,39 @@
 ## Preprocessing and host-filtering
-Quality check will be performed on the raw fastq file and 8 htm files will be saved under the **nanoplot** folder with the prefix **raw**:
-- SampleName_raw_LengthvsQualityScatterPlot_dot.html  
-<p align="center"><img src="images/Example_LengthvsQualityScatterPlot.png" width="500"></p>
-
+Quality check will be performed on the raw fastq file using [NanoPlot](https://github.com/wdecoster/NanoPlot) which it a tool that can be used to produce general quality metrics e.g. quality score distribution, read lengths and other general stats. Two files will be saved under the **nanoplot** folder with the prefix **raw**:
 - SampleName_raw_NanoStats.txt  
-- SampleName_raw_Non_weightedHistogramReadlength.html  
-- SampleName_raw_Non_weightedLogTransformed_HistogramReadlength.html  
-- SampleName_raw_WeightedHistogramReadlength.html  
-- SampleName_raw_WeightedLogTransformed_HistogramReadlength.html  
-<p align="center"><img src="images/Example_raw_WeightedHistogramReadlength.png" width="500"></p>
 
-- SampleName_raw_Yield_By_Length.html  
-- SampleName_raw_NanoPlot-report.html displays the 6 plots as well as a table of summary statistics
+
+- SampleName_raw_NanoPlot-report.html displays 6 plots as well as a table of summary statistics
+```
+Metrics	dataset
+number_of_reads	25000
+number_of_bases	37884394.0
+median_read_length	897.0
+mean_read_length	1515.4
+read_length_stdev	1466.2
+n50	3528.0
+mean_qual	13.1
+median_qual	13.2
+longest_read_(with_Q):1	9871 (11.7)
+longest_read_(with_Q):2	9815 (9.8)
+longest_read_(with_Q):3	8867 (10.2)
+longest_read_(with_Q):4	8816 (13.6)
+longest_read_(with_Q):5	8773 (10.4)
+highest_Q_read_(with_length):1	27.4 (227)
+highest_Q_read_(with_length):2	25.4 (241)
+highest_Q_read_(with_length):3	24.4 (298)
+highest_Q_read_(with_length):4	24.1 (214)
+highest_Q_read_(with_length):5	24.1 (91)
+Reads >Q5:	25000 (100.0%) 37.9Mb
+Reads >Q7:	24997 (100.0%) 37.9Mb
+Reads >Q10:	23391 (93.6%) 35.6Mb
+Reads >Q12:	17989 (72.0%) 29.0Mb
+Reads >Q15:	3422 (13.7%) 4.5Mb
+```
+
 <p align="center"><img src="images/Example_Statistics.png" width="1000"></p>
-
+<p align="center"><img src="images/Example_raw_WeightedHistogramReadlength.png" width="500"></p>
+<p align="center"><img src="images/Example_LengthvsQualityScatterPlot.png" width="500"></p>
 A preprocessed fastq file will be saved in the **preprocessing** output directory which will minimally have its read names trimmed after the first whitespace, for compatiblity purposes with all downstream tools. This fastq file might be additionally trimmed of adapters and/or filtered based on quality and length (if PoreChopABI and/or Chopper were run).  
 
 After quality/length trimming, a PoreChopABI log will be saved under the **preprocessing/porechop** folder.  
