@@ -4,8 +4,8 @@ Quality check will be performed on the raw fastq file using [NanoPlot](https://g
 <p align="center"><img src="images/Example_Statistics.png" width="1000"></p>
 
 Example of output plots:
-<p align="center"><img src="images/Example_raw_WeightedHistogramReadlength.png" width="500"></p>
-<p align="center"><img src="images/Example_LengthvsQualityScatterPlot.png" width="500"></p>
+<p align="center"><img src="images/Example_raw_WeightedHistogramReadlength.png" width="750"></p>
+<p align="center"><img src="images/Example_LengthvsQualityScatterPlot.png" width="750"></p>
 
 A preprocessed fastq file will be saved in the **preprocessing** output directory which will minimally have its read names trimmed after the first whitespace, for compatiblity purposes with all downstream tools. This fastq file might be additionally trimmed of adapters and/or filtered based on quality and length (if PoreChopABI and/or Chopper were run).  
 
