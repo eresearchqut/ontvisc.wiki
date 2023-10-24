@@ -26,6 +26,9 @@ Example of report:
 | MT010 | 315868 | 315081 | 200632 | 99.75 | 63.52 |
 
 ## Read classification mode
+# Nucleotide taxonomic classification (Kraken 2 and Braken)
+After running Kraken2, three files will be saved under the **read_classification/kraken** folder. The kraken2 standard output classifies each sequence. Check the [manual](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown#output-formats) for details about each table field.
+
 
 ## De novo assembly mode
 

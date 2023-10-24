@@ -14,5 +14,8 @@
 
 > [Clustering analysis mode](https://github.com/maelyg/ontvisc/wiki/Clustering-analysis-mode)
 
+> [Mapping to reference analysis mode](https://github.com/maelyg/ontvisc/wiki/Mapping-to-reference-mode)
+
+
 # [Output files](https://github.com/maelyg/ontvisc/wiki/Output-files)
 
