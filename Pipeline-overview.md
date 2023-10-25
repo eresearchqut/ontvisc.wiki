@@ -1,2 +1,2 @@
-![[diagram pipeline|https://github.com/maelyg/ontvisc/tree/main/docs/images/ONTViSc_pipeline.jpeg]]
+[[https://github.com/maelyg/ontvisc/tree/main/docs/images/ONTViSc_pipeline.jpeg|alt=octocat]]
 
