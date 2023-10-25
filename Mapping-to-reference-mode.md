@@ -6,6 +6,5 @@ Example:
 nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
                             --merge \
                             --analysis_mode map2ref \
-                            --reference \
-                            --blastn_db /path/to/reference.fasta
+                            --reference /path/to/reference.fasta
 ```
