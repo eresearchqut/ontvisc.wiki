@@ -25,12 +25,10 @@ If the data analysed was derived using RACE reactions, a final primer check can 
 
 - [`Flye`](https://github.com/fenderglass/Flye) (--flye):
   
-  The running mode for Flye can be specified using ``--flye_ont_mode [mode]``. Since Flye was primarily developed to run on uncorrected reads, the mode is set by default to ``--nano-raw`` in the nextflow.config file, for regular ONT reads, pre-Guppy5 (ie <20% error). Alternatively, you can specify the ``--nano-corr`` mode for ONT reads that were corrected with other methods (ie <3% error) and the ``--nano-hq`` mode for ONT high-quality reads: Guppy5+ SUP or Q20 (ie <5% error).  
+  The running mode for Flye can be specified using ``--flye_options '[mode]'``. Since Flye was primarily developed to run on uncorrected reads, the mode is set by default to ``--flye_options '--nano-raw'`` in the nextflow.config file, for regular ONT reads, pre-Guppy5 (ie <20% error). Alternatively, you can specify the ``--nano-corr`` mode for ONT reads that were corrected with other methods (ie <3% error) and the ``--nano-hq`` mode for ONT high-quality reads: Guppy5+ SUP or Q20 (ie <5% error).  
   
-  Flye options can be specified using the ``--flye_options`` parameter. Please refer to the [`Flye manual`](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md).  
-  Use ``--genome-size [genome size of target virus]`` to specify the estimated genome size (for example 0.01m).  
-  Use ``--meta`` for metagenome samples with uneven coverage.  
-  Use ``--min-overlap`` to specify a minimum overlap between reads (automatically derived by default).  
+  If additional flye parameters are required, list them under the ``--flye_options`` after specifying the running mode. Please refer to the [`Flye manual`](https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md) for available options.  
+  For instance, use ``--genome-size [genome size of target virus]`` to specify the estimated genome size (e.g. 0.01m), ``--meta`` for metagenome samples with uneven coverage, ``--min-overlap`` to specify a minimum overlap between reads (automatically derived by default).  
 
   Example:
   ```
@@ -38,8 +36,7 @@ If the data analysed was derived using RACE reactions, a final primer check can 
   # Blast the resulting contigs to a reference.
   nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
                               --analysis_mode denovo_assembly --flye \
-                              --flye_options '--genome-size 0.01m --meta' \
-                              --flye_ont_mode '--nano-raw'
+                              --flye_options '--nano-raw --genome-size 0.01m --meta' \
                               --blast_threads 8 \
                               --blastn_db /path/to/ncbi_blast_db/nt
   ```

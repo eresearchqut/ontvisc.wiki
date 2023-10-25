@@ -1,4 +1,5 @@
-During this step, read names in the fastq files will be trimmed after the first whitespace, for compatiblity purposes with all downstream tools.  
+If multiple fastq files exist for a single sample, they will first need to be merged.
+Then the read names of the fastq file created will be trimmed after the first whitespace, for compatiblity purposes with all downstream tools.  
 
 Reads can also be optionally trimmed of adapters and/or quality filtered:  
 - Search for presence of adapters in sequences reads using [`Porechop ABI`](https://github.com/rrwick/Porechop) by specifying the ``--adapter_trimming`` parameter. Porechop ABI parameters can be specified using ```--porechop_options '{options} '```, making sure you leave a space at the end before the closing quote. Please refer to the Porechop manual.  
