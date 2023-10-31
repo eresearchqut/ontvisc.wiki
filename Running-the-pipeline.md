@@ -15,11 +15,11 @@
   **sampleid** will be the sample name that will be given to the files created by the pipeline  
   **sample_path** is the full path to the fastq files that the pipeline requires as starting input  
 
-  This is an example of an index.csv file which specifies the name and path of fastq.gz files for 2 samples. If there are multiple fastq.gz files in the folder, the path can be specified on one line using an asterisk:
+  This is an example of an index.csv file which specifies the name and path of fastq.gz files for 2 samples. Specify the full path length for samples with a single fastq.gz file. If there are multiple fastq.gz files per sample, place them all in a single folder and the path can be specified on one line using an asterisk:
   ```
   sampleid,sample_files
-  MT212,/path_to_fastq_file/*fastq.gz
-  MT213,/path_to_fastq_file/*fastq.gz
+  MT212,/path_to_fastq_file_folder/*fastq.gz
+  MT213,/path_to_fastq_file_folder/*fastq.gz
   ```
 
 - Specify a profile:
