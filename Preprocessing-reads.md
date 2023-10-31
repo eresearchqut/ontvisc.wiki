@@ -1,4 +1,4 @@
-If multiple fastq files exist for a single sample, they will first need to be merged.
+If multiple fastq files exist for a single sample, they will first need to be merged using the `--merge` option.
 Then the read names of the fastq file created will be trimmed after the first whitespace, for compatiblity purposes with all downstream tools.  
 
 Reads can also be optionally trimmed of adapters and/or quality filtered:  
