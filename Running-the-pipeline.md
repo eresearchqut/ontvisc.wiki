@@ -41,11 +41,11 @@
   }
   ```
 
-- To test if the pipeline was successfully installed, run the following command, selecting the adequate profile (singularity/docker):
+- A test is provided to check if the pipeline was successfully installed. The tes.fastq.gz file is derived from of a plant infected with Miscanthus sinensis mosaic virus. To use the test, run the following command, selecting the adequate profile (singularity/docker):
   ```
   nextflow run maelyg/ontvisc -profile test,{singularity, docker}
   ```
-The test requires 2 cpus and 8Gb memory to run and can be executed locally. 
+The test requires 2 cpus and 8Gb memory to run and can be executed locally.  
 
 The command should take one minute to run and nextflow should output the following log:
 <p align="left"><img src="images/nextflow_log.png"></p>
