@@ -47,7 +47,7 @@
   ```
 The test requires 2 cpus and 8Gb memory to run and can be executed locally. 
 
-The command should take one minute and nextflow should output the following log:
+The command should take one minute to run and nextflow should output the following log:
 <p align="left"><img src="images/nextflow_log.png"></p>
 
 If the installation is successful, it will generate a results/test folder with the folloiwng structure:
