@@ -45,12 +45,12 @@
   ```
   nextflow run maelyg/ontvisc -profile test,{singularity, docker}
   ```
-The test only requires 2 cpus and 8Gb memory to run and can be executed locally. 
+The test requires 2 cpus and 8Gb memory to run and can be executed locally. 
 
-The command should take one minute to run the following processes:
-<p align="center"><img src="images/nextflow.log.png" width="250"></p>
+The command should take one minute and nextflow should output the following log:
+<p align="center"><img src="images/nextflow.log.png"></p>
 
-If the isntallation is successful, it will generate a results/test folder with the folloiwng structure:
+If the installation is successful, it will generate a results/test folder with the folloiwng structure:
 ```
 results/
 └── test
