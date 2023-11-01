@@ -40,3 +40,30 @@
     adapter_trimming = true
   }
   ```
+
+- To test if the pipeline was successfully installed, run the following command, selecting the adequate profile (singularity/docker):
+  ```
+  nextflow run maelyg/ontvisc -profile test,{singularity, docker}
+  ```
+The test only requires 2 cpus and 8Gb memory to run and can be executed locally. 
+
+The command should take one minute to run the following processes:
+<p align="center"><img src="images/nextflow.log.png" width="750"></p>
+
+If the isntallation is successful, it will generate a results/test folder with the folloiwng structure:
+```
+results/
+└── test
+    ├── assembly
+    │   ├── blast_to_ref
+    │   │   └── blastn_reference_vs_flye_assembly.txt
+    │   └── flye
+    │       ├── test_flye_assembly.fasta
+    │       ├── test_flye.fastq
+    │       └── test_flye.log
+    ├── preprocessing
+    │   └── test_preprocessed.fastq.gz
+    └── qc
+        └── nanoplot
+            └── test_raw_NanoPlot-report.html
+``` 
