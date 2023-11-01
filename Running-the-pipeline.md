@@ -48,7 +48,7 @@
 The test only requires 2 cpus and 8Gb memory to run and can be executed locally. 
 
 The command should take one minute to run the following processes:
-<p align="center"><img src="images/nextflow.log.png" width="750"></p>
+<p align="center"><img src="images/nextflow.log.png" width="250"></p>
 
 If the isntallation is successful, it will generate a results/test folder with the folloiwng structure:
 ```
