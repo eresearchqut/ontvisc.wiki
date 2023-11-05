@@ -31,6 +31,32 @@ After running Kraken2, three files will be saved under the **read_classification
 
 
 ## De novo assembly mode
+In this mode, the assembly created by Canu will be saved under the **assembly/canu** folder.
+In the contig headers, the length of each contig and the number of reads that contributed to it are specified.
+
+The canu log is also saved under the same folder.
+
+An example of a succesfull Canu log is included below:
+```
+-- Finished on Wed Oct 25 22:37:27 2023 (furiously fast) with 50236.869 GB free disk space
+----------------------------------------
+-- Finished stage 'generateOutputs', reset canuIteration.
+--
+-- Assembly 'MT483' finished in 'MT483'.
+--
+-- Summary saved in 'MT483.report'.
+--
+-- Sequences saved:
+--   Contigs       -> 'MT483.contigs.fasta'
+--   Unassembled   -> 'MT483.unassembled.fasta'
+--
+-- Read layouts saved:
+--   Contigs       -> 'MT483.contigs.layout'.
+--
+-- Bye.
+```
+
+
 
 ## Clustering mode
 
