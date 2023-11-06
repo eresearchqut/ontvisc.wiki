@@ -36,7 +36,7 @@ In the contig headers, the length of each contig and the number of reads that co
 
 The canu log is also saved under the same folder.
 
-An example of a succesfull Canu log is included below:
+An example of a successful Canu log is included below:
 ```
 -- Finished on Wed Oct 25 22:37:27 2023 (furiously fast) with 50236.869 GB free disk space
 ----------------------------------------
@@ -56,6 +56,31 @@ An example of a succesfull Canu log is included below:
 -- Bye.
 ```
 
+Similarly, a fasta file containing the flye assembly and a log of the assembly process will be saved under **assembly/flye**
+If the Flye assembly ran succesfully it will output some assembly statistics at the end, as per the example below:
+```
+[2023-10-30 11:56:06] root: INFO: Assembly statistics:
+
+	Total length:	105982
+	Fragments:	38
+	Fragments N50:	2768
+	Largest frg:	4361
+	Scaffolds:	3
+	Mean coverage:	89
+```
+
+If a final primer check was performed, then an **SampleName_assembly_filtered.fa** will be saved under the **assembly** folder along with the log of the cutadapt filtering step.
+
+
+If a blast homology search of the contigs was performed against a databas, the results will be saved under the **assembly/blastn** folder.
+All the top hits derived for each contig are listed under the file **SampleName_assembly_blastn_top_hits.txt**. This file contains the following 26 columns.
+
+```qseqid	sgi	sacc	length	pident	mismatch	gapopen	qstart	qend	qlen	sstart	send	slen	sstrand	evalue	bitscore	qcovhsp	stitle	staxids	qseq	sseq	sseqid qcovs	qframe	sframe	species
+```
+
+If virus or viroid hits are present in the top hits file, they will be listed under the **SampleName_assembly_blastn_top_viral_hits.txt** file.  
+If multiple contigs are recovered for the same viral species, the best hit will be listed under **SampleName_assembly_blastn_top_viral_spp_hits.txt**. .
+The **SampleName_assembly_viral_spp_abundance.txt** will list the number of contigs recovered for each viral species. .Finally the **SampleName_assembly_queryid_list_with_viral_match.txt** will list each unique accession IDs detected in the sample, the viral species they correspond to, and the number of contigs matching to it, and their IDs.  
 
 
 ## Clustering mode
