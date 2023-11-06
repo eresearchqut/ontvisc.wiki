@@ -79,8 +79,8 @@ All the top hits derived for each contig are listed under the file **SampleName_
 ```
 
 If virus or viroid hits are present in the top hits file, they will be listed under the **SampleName_assembly_blastn_top_viral_hits.txt** file.  
-If multiple contigs are recovered for the same viral species, the best hit will be listed under **SampleName_assembly_blastn_top_viral_spp_hits.txt**. .
-The **SampleName_assembly_viral_spp_abundance.txt** will list the number of contigs recovered for each viral species. .Finally the **SampleName_assembly_queryid_list_with_viral_match.txt** will list each unique accession IDs detected in the sample, the viral species they correspond to, and the number of contigs matching to it, and their IDs.  
+If multiple contigs are recovered for the same viral species, the best hit will be listed under **SampleName_assembly_blastn_top_viral_spp_hits.txt**.  
+The **SampleName_assembly_viral_spp_abundance.txt** will list the number of contigs recovered for each viral species.  Finally the **SampleName_assembly_queryid_list_with_viral_match.txt** will list each unique accession IDs detected in the sample, the viral species they correspond to, and the number of contigs matching to it, and their IDs.  
 
 
 ## Clustering mode
