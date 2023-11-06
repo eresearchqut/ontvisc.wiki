@@ -80,7 +80,18 @@ All the top hits derived for each contig are listed under the file **SampleName_
 
 If virus or viroid hits are present in the top hits file, they will be listed under the **SampleName_assembly_blastn_top_viral_hits.txt** file.  
 If multiple contigs are recovered for the same viral species, the best hit will be listed under **SampleName_assembly_blastn_top_viral_spp_hits.txt**.  
-The **SampleName_assembly_viral_spp_abundance.txt** will list the number of contigs recovered for each viral species.  Finally the **SampleName_assembly_queryid_list_with_viral_match.txt** will list each unique accession IDs detected in the sample, the viral species they correspond to, and the number of contigs matching to it, and their IDs.  
+The **SampleName_assembly_viral_spp_abundance.txt** will list the number of contigs recovered for each viral species.  
+In the example below, 2 contigs were recovered matching to the Tomato spotted wilt orthotospovirus:  
+```
+species	Count
+Tomato spotted wilt orthotospovirus	2
+```
+Finally the **SampleName_assembly_queryid_list_with_viral_match.txt** will list each unique accession IDs detected in the sample, the viral species they correspond to, and the number of contigs matching to it, and their IDs.  
+In the example below, a single contig was recovered which matched to 2 different accession numbers matching to 2 sepaarte segments (L and E) of the tomato spotted wilt orthotospovirus.  
+species	sacc	count	qseqid
+Tomato spotted wilt orthotospovirus	OM112200	1	contig_3
+Tomato spotted wilt orthotospovirus	OM112202	1	contig_4
+```
 
 
 ## Clustering mode
