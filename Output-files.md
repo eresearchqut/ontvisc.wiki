@@ -54,7 +54,9 @@ The Bracken output file (**SampleName_bracken_report.txt**) is tab delimited and
 The **SampleName_bracken_report_viral.txt** will only retain the species which are viral from the Bracken output.  
 Finally, a filtered output **SampleName_bracken_report_viral_filtered.txt** in which the viral reads for a given detection represent at least 0.0001 of the total reads are retained.  
 
-
+### Protein taxonomic classification (Kaiju and Krona)
+After running kaiju, six files will be saved under the **read_classification/kaiju** folder.  
+**[in progress....]**
 
 ## De novo assembly mode
 In this mode, the assembly created by Canu will be saved under the **assembly/canu** folder.
