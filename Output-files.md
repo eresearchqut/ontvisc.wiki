@@ -56,7 +56,30 @@ Finally, a filtered output **SampleName_bracken_report_viral_filtered.txt** in w
 
 ### Protein taxonomic classification (Kaiju and Krona)
 After running kaiju, six files will be saved under the **read_classification/kaiju** folder.  
-**[in progress....]**
+ The kaiju standard output (ie **SampleName_kaiju_name.tsv**) taxonomically classifies each sequence. The output is tab delimited and the fields of the output, from left-to-right, are as follows:
+- either C or U, indicating whether the read is classified or unclassified.
+- name of the read
+- NCBI taxon identifier of the assigned taxon
+- the length or score of the best match used for classification
+- the taxon identifiers of all database sequences with the best match
+- the accession numbers of all database sequences with the best match
+- matching fragment sequence(s)
+- Taxon id name
+
+NB: Since the nr database aggregates multiple genes of identical sequences, only the first accession number for each sequence in the nr source file is kept in Kaiju's database and therefore also in the output file.
+
+The number of taxon identifiers (column 5) and accession numbers (column 5) is limited to 20 entries each in order to reduce large outputs produced by highly abundant protein sequences in nr, e.g. from HIV.
+
+A krona output (**SampleName_kaiju.krona**) is also generated.  
+
+The program kaiju2table converts Kaiju's output file(s) into a summary table at the species level. It consists of 4 columns: 
+- Sample file name
+- percent reads matching this taxon id
+- taxon_id
+- taxon_name
+
+The **SampleName_kaiju_summary_viral.tsv** only retains viral detections.  
+Finally a filtered output **SampleName_kaiju_summary_viral.tsv**  in which the viral reads for a given detection represent at least 0.05 of the total reads are retained.  
 
 ## De novo assembly mode
 In this mode, the assembly created by Canu will be saved under the **assembly/canu** folder.
