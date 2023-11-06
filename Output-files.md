@@ -64,7 +64,7 @@ In the contig headers, the length of each contig and the number of reads that co
 
 The canu log is also saved under the same folder.
 
-An example of a successful Canu log is included below:
+A log example of a successful Canu assembly is included below:
 ```
 -- Finished on Wed Oct 25 22:37:27 2023 (furiously fast) with 50236.869 GB free disk space
 ----------------------------------------
@@ -85,7 +85,7 @@ An example of a successful Canu log is included below:
 ```
 
 Similarly, a fasta file containing the flye assembly and a log of the assembly process will be saved under **assembly/flye**
-If the Flye assembly ran succesfully it will output some assembly statistics at the end, as per the example below:
+If the Flye assembly ran succesfully it will output some assembly statistics at the end of its log, as per the example below:
 ```
 [2023-10-30 11:56:06] root: INFO: Assembly statistics:
 
