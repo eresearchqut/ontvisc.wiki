@@ -40,9 +40,9 @@ The kraken_report is tab-delimited, with one line per taxon. The fields of the o
 - Indented scientific name  
 The scientific names are indented using space, according to the tree structure specified by the taxonomy.  
 
-Unclassifeid reads are saved under **SampleName_unclassified.fastq**.  
+Unclassified reads are saved under **SampleName_unclassified.fastq**.  
 
-The Bracken Output File Format is tab delimited and the fields of the output, from left-to-right, are as follows:
+The Bracken output file (**SampleName_bracken_report.txt**) is tab delimited and the fields of the output, from left-to-right, are as follows:
 - Species name
 - Taxonomy ID
 - Taxonomy level (S=Species, G=Genus, O=Order, F=Family, P=Phylum, K=Kingdom)
@@ -51,8 +51,8 @@ The Bracken Output File Format is tab delimited and the fields of the output, fr
 - Total number of Reads after Abundance Reestimation
 - Fraction of Total Reads
 
-The **SampleName_bracken_report_viral.txt** will only contain the Species name which are viral.
-Finally, a filtered output **SampleName_bracken_report_viral_filtered.txt** in which the viral reads is at least 0.0001 of the toal reads are retained.
+The **SampleName_bracken_report_viral.txt** will only retain the species which are viral from the Bracken output.  
+Finally, a filtered output **SampleName_bracken_report_viral_filtered.txt** in which the viral reads for a given detection represent at least 0.0001 of the total reads are retained.  
 
 
 
