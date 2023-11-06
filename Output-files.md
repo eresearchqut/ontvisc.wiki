@@ -26,8 +26,34 @@ Example of report:
 | MT010 | 315868 | 315081 | 200632 | 99.75 | 63.52 |
 
 ## Read classification mode
-# Nucleotide taxonomic classification (Kraken 2 and Braken)
-After running Kraken2, three files will be saved under the **read_classification/kraken** folder. The kraken2 standard output classifies each sequence. Check the [manual](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown#output-formats) for details about each table field.
+### Nucleotide taxonomic classification (Kraken 2 and Braken)
+After running Kraken2, six files will be saved under the **read_classification/kraken** folder. The kraken2 standard output (ie **SampleName.kraken2**) taxonomically classifies each sequence. Check the [manual](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown#output-formats) for details about each table field.
+
+The kraken_report is tab-delimited, with one line per taxon. The fields of the output, from left-to-right, are as follows:  
+- Percentage of reads covered by the clade rooted at this taxon  
+- Number of reads covered by the clade rooted at this taxon  
+- Number of reads assigned directly to this taxon  
+- Number of minimizers in read data associated with this taxon  
+- An estimate of the number of distinct minimizers in read data associated with this taxon  
+- A rank code, indicating (U)nclassified, (D)omain, (K)ingdom, (P)hylum, (C)lass, (O)rder, (F)amily, (G)enus, or (S)pecies.  Taxa that are not at any of these 10 ranks have a rank code that is formed by using the rank code of the closest ancestor rank with a number indicating the distance from that rank. E.g., "G2" is a rank code indicating a taxon is between genus and species and the grandparent taxon is at the genus rank. All other ranks are simply '-'.  
+- NCBI taxonomy ID number  
+- Indented scientific name  
+The scientific names are indented using space, according to the tree structure specified by the taxonomy.  
+
+Unclassifeid reads are saved under **SampleName_unclassified.fastq**.  
+
+The Bracken Output File Format is tab delimited and the fields of the output, from left-to-right, are as follows:
+- Species name
+- Taxonomy ID
+- Taxonomy level (S=Species, G=Genus, O=Order, F=Family, P=Phylum, K=Kingdom)
+- Number of Kraken Assigned Reads
+- Number of Added Reads with Abundance Reestimation
+- Total number of Reads after Abundance Reestimation
+- Fraction of Total Reads
+
+The **SampleName_bracken_report_viral.txt** will only contain the Species name which are viral.
+Finally, a filtered output **SampleName_bracken_report_viral_filtered.txt** in which the viral reads is at least 0.0001 of the toal reads are retained.
+
 
 
 ## De novo assembly mode
@@ -69,10 +95,10 @@ If the Flye assembly ran succesfully it will output some assembly statistics at 
 	Mean coverage:	89
 ```
 
-If a final primer check was performed, then an **SampleName_assembly_filtered.fa** will be saved under the **assembly** folder along with the log of the cutadapt filtering step.
+If a final primer check was performed, then a **SampleName_assembly_filtered.fa** will be saved under the **assembly** folder along with the log of the cutadapt filtering step.
 
 
-If a blast homology search of the contigs was performed against a databas, the results will be saved under the **assembly/blastn** folder.
+If a blast homology search of the contigs was performed against a database, the results will be saved under the **assembly/blastn** folder.
 All the top hits derived for each contig are listed under the file **SampleName_assembly_blastn_top_hits.txt**. This file contains the following 26 columns.
 
 ```qseqid	sgi	sacc	length	pident	mismatch	gapopen	qstart	qend	qlen	sstart	send	slen	sstrand	evalue	bitscore	qcovhsp	stitle	staxids	qseq	sseq	sseqid qcovs	qframe	sframe	species
@@ -87,7 +113,7 @@ species	Count
 Tomato spotted wilt orthotospovirus	2
 ```
 Finally the **SampleName_assembly_queryid_list_with_viral_match.txt** will list each unique accession IDs detected in the sample, the viral species they correspond to, and the number of contigs matching to it, and their IDs.  
-We can see from the example below, that the 2 contigs which matched to tomato spotted wilt orthotospovirus correspond to 2 different accession numbers matching to 2 separate segments (L and E) of the virus.  
+We can see from the example above, that the 2 contigs matching to tomato spotted wilt orthotospovirus correspond to 2 different accession numbers matching to 2 separate segments (L and E) of the virus.  
 ```
 species	sacc	count	qseqid
 Tomato spotted wilt orthotospovirus	OM112200	1	contig_3
@@ -106,27 +132,14 @@ results
 │   ├── host_filtering
 │   │   ├── MT001_unaligned.fastq.gz
 │   │   └── MT001_unaligned_reads_count.txt
-│   ├── nanoplot
-│   │   ├── MT001_filtered_LengthvsQualityScatterPlot_dot.html
-│   │   ├── MT001_filtered_NanoPlot-report.html
-│   │   ├── MT001_filtered_NanoStats.txt
-│   │   ├── MT001_filtered_Non_weightedHistogramReadlength.html
-│   │   ├── MT001_filtered_Non_weightedLogTransformed_HistogramReadlength.html
-│   │   ├── MT001_filtered_WeightedHistogramReadlength.html
-│   │   ├── MT001_filtered_WeightedLogTransformed_HistogramReadlength.html
-│   │   ├── MT001_filtered_Yield_By_Length.html
-│   │   ├── MT001_raw_LengthvsQualityScatterPlot_dot.html
-│   │   ├── MT001_raw_NanoPlot-report.html
-│   │   ├── MT001_raw_NanoStats.txt
-│   │   ├── MT001_raw_Non_weightedHistogramReadlength.html
-│   │   ├── MT001_raw_Non_weightedLogTransformed_HistogramReadlength.html
-│   │   ├── MT001_raw_WeightedHistogramReadlength.html
-│   │   ├── MT001_raw_WeightedLogTransformed_HistogramReadlength.html
-│   │   └── MT001_raw_Yield_By_Length.html
 │   ├── preprocessing
 │   │   ├── MT001_preprocessed.fastq.gz
 │   │   └── porechop
 │   │       └── MT001_porechop.log
+│   ├── qc 
+│   │   └── nanoplot
+│   │       ├── MT001_filtered_NanoPlot-report.html
+│   │       └── MT001_raw_NanoPlot-report.html
 │   ├── assembly
 │   │   ├── blastn
 │   │   │   ├── MT001_assembly_blastn_top_hits.txt
@@ -136,7 +149,6 @@ results
 │   │   │   └── MT001_assembly_viral_spp_abundance.txt
 │   │   ├── canu
 │   │   │   ├── MT001_canu_assembly.fasta
-│   │   │   ├── MT001_canu.fastq
 │   │   │   └── MT001.canu.log
 │   │   ├── MT001_canu_assembly_filtered.fa
 │   │   └── MT001_cutadapt.log
@@ -144,24 +156,22 @@ results
 │       ├── bracken
 │       │   ├── MT001_bracken_report.txt
 │       │   ├── MT001_bracken_report_viral_filtered.txt
-│       │   └── MT001_bracken_report_viral.txt
+│       │   ├── MT001_bracken_report_viral.txt
+│       │   ├── MT001.kraken2
+│       │   ├── MT001_kraken_report.txt
+│       │   └── MT001_unclassified.fastq
 │       ├── homology_search
 │       │   ├── MT001_read_classification_blastn_top_hits.txt
 │       │   ├── MT001_read_classification_blastn_top_viral_hits.txt
 │       │   ├── MT001_read_classification_blastn_top_viral_spp_hits.txt
 │       │   ├── MT001_read_classification_queryid_list_with_viral_match.txt
 │       │   └── MT001_read_classification_viral_spp_abundance.txt
-│       ├── kaiju
-│       │   ├── MT001_kaiju.krona
-│       │   ├── MT001_kaiju_name.tsv
-│       │   ├── MT001_kaiju_summary.tsv
-│       │   ├── MT001_kaiju_summary_viral_filtered.tsv
-│       │   └── MT001_kaiju_summary_viral.tsv
-│       ├── kraken
-│       │   ├── MT001.kraken2
-│       │   ├── MT001_kraken_report.txt
-│       │   └── MT001_seq_ids.txt
-│       └── krona
+│       └── kaiju
+│           ├── MT001_kaiju.krona
+│           ├── MT001_kaiju_name.tsv
+│           ├── MT001_kaiju_summary.tsv
+│           ├── MT001_kaiju_summary_viral_filtered.tsv
+│           ├── MT001_kaiju_summary_viral.tsv
 │           └── MT001_krona.html
 └── qc_report
     └── run_qc_report_20231009-114823.txt
