@@ -87,7 +87,8 @@ species	Count
 Tomato spotted wilt orthotospovirus	2
 ```
 Finally the **SampleName_assembly_queryid_list_with_viral_match.txt** will list each unique accession IDs detected in the sample, the viral species they correspond to, and the number of contigs matching to it, and their IDs.  
-In the example below, a single contig was recovered which matched to 2 different accession numbers matching to 2 sepaarte segments (L and E) of the tomato spotted wilt orthotospovirus.  
+In the example below, a contig was recovered which matched to 2 different accession numbers matching to 2 separate segments (L and E) of the tomato spotted wilt orthotospovirus.  
+```
 species	sacc	count	qseqid
 Tomato spotted wilt orthotospovirus	OM112200	1	contig_3
 Tomato spotted wilt orthotospovirus	OM112202	1	contig_4
