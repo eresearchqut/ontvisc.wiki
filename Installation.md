@@ -10,7 +10,7 @@ Depending on the mode you are intersted to run, you will need to install some da
 | --- | --- | --- |
 | --host_filtering | --host_fasta | path to host fasta file to use for read filtering|
 | --blast_vs_ref | --reference | path to viral reference sequence fasta file to perform homology search on reads (read_classification), clusters (clustering) or contigs (de novo) |
-| --blast_mode localdb | --blastn_db | path to viral blast database e.g. [`RVDB`](https://rvdb.dbi.udel.edu/) to perform homology search on reads (read_classification), clusters (clustering) or contigs (de novo)|
+| --blast_mode localdb | --blastn_db | path to [`viral blast database`](https://zenodo.org/records/10117282) to perform homology search on reads (read_classification), clusters (clustering) or contigs (de novo)|
 | --blast_mode ncbi | --blastn_db | path to NCBI nt database, taxdb.btd and taxdb.bti to perform homology search on reads (read_classification), clusters (clustering) or contigs (de novo)|
 | --read_classification --kraken2 | --krkdb | path to kraken index folder e.g. PlusPFP|
 | --read_classification --kaiju | --kaiju_dbname | path to kaiju_db_*.fmi |
@@ -22,7 +22,7 @@ Depending on the mode you are intersted to run, you will need to install some da
 
 - The homology searches is set by default against the public NCBI NT database in the nextflow.config file (```--blast_mode ncbi```)
 
-- If you want to run homology searches against a viral database instead (e.g. [`RVDB`](https://rvdb.dbi.udel.edu/), you will need to specify the ``--blast_mode localdb`` parameter and provide the path to the database by specifying ``--blastn_db /path/to/viral/db``. 
+- If you want to run homology searches against a viral database instead (e.g. [`here`](https://zenodo.org/records/10117282), you will need to specify the ``--blast_mode localdb`` parameter and provide the path to the database by specifying ``--blastn_db /path/to/viral/db``. 
 
   Download a local copy of the NCBI NT database, following the detailed steps available at https://www.ncbi.nlm.nih.gov/books/NBK569850/. Create a folder where you will store your NCBI databases. It is good practice to include the date of download. For instance:
   ```
@@ -31,7 +31,7 @@ Depending on the mode you are intersted to run, you will need to install some da
   You will need to use a current update_blastdb.pl script from the blast+  version used with the pipeline (ie 2.13.0).
   For example:
   ```
-  perl update_blastdb.pl --decompress nt [*]
+  perl update_blastdb.pl --decompress nt
   perl update_blastdb.pl taxdb
   tar -xzf taxdb.tar.gz
   ```

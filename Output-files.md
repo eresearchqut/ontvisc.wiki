@@ -52,7 +52,7 @@ The Bracken output file (**SampleName_bracken_report.txt**) is tab delimited and
 - Fraction of Total Reads
 
 The **SampleName_bracken_report_viral.txt** will only retain the species which are viral from the Bracken output.  
-Finally, a filtered output **SampleName_bracken_report_viral_filtered.txt** in which the viral reads for a given detection represent at least 0.0001 of the total reads are retained.  
+Finally, a filtered output **SampleName_bracken_report_viral_filtered.txt** in which the viral reads for a given detection represent a fraction of at least 0.0001 of the total reads will be retained.  
 
 ### Protein taxonomic classification (Kaiju and Krona)
 After running kaiju, six files will be saved under the **read_classification/kaiju** folder.  
@@ -79,7 +79,7 @@ The program kaiju2table converts Kaiju's output file(s) into a summary table at 
 - taxon_name
 
 The **SampleName_kaiju_summary_viral.tsv** only retains viral detections.  
-Finally a filtered output **SampleName_kaiju_summary_viral.tsv**  in which the viral reads for a given detection represent at least 0.05 of the total reads are retained.  
+Finally a filtered output **SampleName_kaiju_summary_viral.tsv**  in which the viral reads for a given detection represent  a fraction of at least 0.05 of the total reads will be retained.  
 
 ## De novo assembly mode
 In this mode, the assembly created by Canu will be saved under the **assembly/canu** folder.
@@ -124,9 +124,34 @@ If a final primer check was performed, then a **SampleName_assembly_filtered.fa*
 
 
 If a blast homology search of the contigs was performed against a database, the results will be saved under the **assembly/blastn** folder.
-All the top hits derived for each contig are listed under the file **SampleName_assembly_blastn_top_hits.txt**. This file contains the following 26 columns.
+All the top hits derived for each contig are listed under the file **SampleName_assembly_blastn_top_hits.txt**. This file contains the following 26 columns:
 
-```qseqid	sgi	sacc	length	pident	mismatch	gapopen	qstart	qend	qlen	sstart	send	slen	sstrand	evalue	bitscore	qcovhsp	stitle	staxids	qseq	sseq	sseqid qcovs	qframe	sframe	species
+- qseqid
+- sgi
+- sacc
+- length
+- pident
+- mismatch
+- gapopen
+- qstart
+- qend
+- qlen
+- sstart
+- send
+- slen
+- sstrand
+- evalue
+- bitscore
+- qcovhsp
+- stitle
+- staxids
+- qseq
+- sseq
+- sseqid
+- qcovs
+- qframe
+- sframe
+- species
 ```
 
 If virus or viroid hits are present in the top hits file, they will be listed under the **SampleName_assembly_blastn_top_viral_hits.txt** file.  
