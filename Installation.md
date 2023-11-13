@@ -18,11 +18,14 @@ Depending on the mode you are intersted to run, you will need to install some da
 |                           | --kaiju_names | path to names.dmp |
 | --map2ref | --reference | path to viral reference sequence fasta file to perform alignment |
 
-- If you have access to a host genome reference or sequences and want to filter your reads against it/them before running your analysis, specify the ``--host_filtering`` parameter and provide the path to the host fasta file with ``--host_fasta /path/to/host/fasta/file``.
+- If you have access to a host genome reference or sequences and want to filter your reads against it/them before running your analysis, specify the `--host_filtering` parameter and provide the path to the host fasta file with `--host_fasta /path/to/host/fasta/file`.
 
-- The homology searches is set by default against the public NCBI NT database in the nextflow.config file (```--blast_mode ncbi```)
+- The homology searches is set by default against the public NCBI NT database in the nextflow.config file (`--blast_mode ncbi`)
 
-- If you want to run homology searches against a viral database instead (e.g. [`here`](https://zenodo.org/records/10117282), you will need to specify the ``--blast_mode localdb`` parameter and provide the path to the database by specifying ``--blastn_db /path/to/viral/db``. 
+- If you want to run homology searches against a viral database instead (e.g. [`here`](https://zenodo.org/records/10117282), you will need to specify the ``--blast_mode localdb`` parameter and provide the path to the database by specifying ``--blastn_db /path/to/viral/db``. You will also need to build the blast database using the 
+```
+makeblastdb -in viral_db_name -dbtype nucl
+```
 
   Download a local copy of the NCBI NT database, following the detailed steps available at https://www.ncbi.nlm.nih.gov/books/NBK569850/. Create a folder where you will store your NCBI databases. It is good practice to include the date of download. For instance:
   ```
