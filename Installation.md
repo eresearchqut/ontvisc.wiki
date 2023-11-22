@@ -22,7 +22,7 @@ Depending on the mode you are intersted to run, you will need to install some da
 
 - The homology searches is set by default against the public NCBI NT database in the nextflow.config file (`--blast_mode ncbi`)
 
-- If you want to run homology searches against a viral database instead, you will need to provide this database to run the pipeline. Y (e.g. [`here`](https://zenodo.org/records/10117282), you will need to specify the ``--blast_mode localdb`` parameter and provide the path to the database by specifying ``--blastn_db /path/to/viral/db``. Ensure you use NCBI BLAST+ makeblastdb to create the database. For instance, to set up this database, you would take the following steps:
+- If you want to run homology searches against a viral database instead, you will need to provide this database to run the pipeline (e.g. [`here`](https://zenodo.org/records/10117282), you will need to specify the ``--blast_mode localdb`` parameter and provide the path to the database by specifying ``--blastn_db /path/to/viral/db``. Ensure you use NCBI BLAST+ makeblastdb to create the database. For instance, to set up this database, you would take the following steps:
 ```
 unzip VirDB_20230913.fasta.zip
 makeblastdb -in VirDB_20230913.fasta -parse_seqids -dbtype nucl
