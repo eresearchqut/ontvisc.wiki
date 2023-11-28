@@ -51,7 +51,7 @@ The Bracken output file (**SampleName_bracken_report.txt**) is tab delimited and
 - Total number of Reads after Abundance Reestimation
 - Fraction of Total Reads
 
-The **SampleName_bracken_report_viral.txt** will only retain the species which are viral from the Bracken output.  
+The **SampleName_bracken_report_viral.txt** will only retain the virus and viroid species from the Bracken output.  
 Finally, a filtered output **SampleName_bracken_report_viral_filtered.txt** in which the viral reads for a given detection represent a fraction of at least 0.0001 of the total reads will be retained.  
 
 ### Protein taxonomic classification (Kaiju and Krona)
@@ -78,8 +78,8 @@ The program kaiju2table converts Kaiju's output file(s) into a summary table at 
 - taxon_id
 - taxon_name
 
-The **SampleName_kaiju_summary_viral.tsv** only retains viral detections.  
-Finally a filtered output **SampleName_kaiju_summary_viral.tsv**  in which the viral reads for a given detection represent  a fraction of at least 0.05 of the total reads will be retained.  
+The **SampleName_kaiju_summary_viral.tsv** only retains viral detections (which are retrieved using a search for the following terms: virus, viroid, viricota, viridae, viriform, virales, virinae, viricetes, virae and viral)
+Finally in the filtered output **SampleName_kaiju_summary_viral.tsv**, only detections whose predicted abundance represent a fraction of at least **0.05** of the total reads will be retained.  
 
 ## De novo assembly mode
 In this mode, the assembly created by Canu will be saved under the **assembly/canu** folder.
