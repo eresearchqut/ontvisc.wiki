@@ -170,8 +170,9 @@ Tomato spotted wilt orthotospovirus	OM112200	1	contig_3
 Tomato spotted wilt orthotospovirus	OM112202	1	contig_4
 ```
 
-
 ## Clustering mode
+In this mode, the clusters created by Rattle will be saved under the **clustering/rattle/SampleName_rattle.fasta** file and the final cap3-collapsed clusters can be found in the **clustering/cap3/SampleName_clustering.fasta** file.
+
 
 ## Blast to reference mode
 
