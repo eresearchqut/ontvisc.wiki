@@ -81,6 +81,56 @@ The program kaiju2table converts Kaiju's output file(s) into a summary table at 
 The **SampleName_kaiju_summary_viral.tsv** only retains viral detections (which are retrieved using a search for the following terms: virus, viroid, viricota, viridae, viriform, virales, virinae, viricetes, virae and viral)
 Finally in the filtered output **SampleName_kaiju_summary_viral.tsv**, only detections whose predicted abundance represent a fraction of at least **0.05** of the total reads will be retained.  
 
+### Nucleotide homology search
+If a direct blast homology search of the reads was performed against a database, the results will be saved under the **SampleName/read_classification/homology_search** folder.
+All the top hits derived for each contig are listed under the file **SampleName_read_classification_blastn_top_hits.txt**. This file contains the following 26 columns:
+```
+- qseqid
+- sgi
+- sacc
+- length
+- pident
+- mismatch
+- gapopen
+- qstart
+- qend
+- qlen
+- sstart
+- send
+- slen
+- sstrand
+- evalue
+- bitscore
+- qcovhsp
+- stitle
+- staxids
+- qseq
+- sseq
+- sseqid
+- qcovs
+- qframe
+- sframe
+- species
+```
+
+For a blast search against NCBI NT, if a read matches at least 90% of its length to a virus or viroid as the top blast hit, they will be listed under the **SampleName_read_classification_blastn_top_viral_hits.txt** file. If the search is against a local viral database, the match has to cover 95% of its length. Coverage is derived using **qcovs**).  
+If multiple reads are recovered for the same viral species, only the best hit will be listed under **SampleName_assembly_blastn_top_viral_spp_hits.txt**. Selection of the best hit is based on e-value followed by length.
+The **SampleName_assembly_viral_spp_abundance.txt** here will list the number of reads recovered for each viral species.  
+In the example below, 200 reads were recovered matching to the Tomato spotted wilt orthotospovirus:  
+```
+species	Count
+Tomato spotted wilt orthotospovirus	200
+```
+Finally the **SampleName_assembly_queryid_list_with_viral_match.txt** will list each unique accession IDs detected in the sample, the viral species they correspond to, and the number of reads matching to it, and their IDs.  
+We can see from the example above, that the 2 contigs matching to tomato spotted wilt orthotospovirus correspond to 2 different accession numbers matching to 2 separate segments (L and E) of the virus.  
+```
+species	sacc	count	qseqid
+Tomato spotted wilt orthotospovirus	OM112200	2	['415df728-dbe8-47a8-afba-e15870adfa5e', 'c443fc2e-6bbe-433d-bfdf-6fa7411ab14f']
+Tomato spotted wilt orthotospovirus	OM112202	3	['ee4ccc30-b9fd-4c9b-8b0c-5a37059b539b', '20f389f9-a547-4c43-b0b7-5b0f902b408d', 'ead56ab2-328b-4785-a29a-9ae386ad418b']
+```
+
+
+
 ## De novo assembly mode
 In this mode, the assembly created by Canu will be saved under the **SampleName/assembly/canu** folder.
 In the contig headers, the length of each contig and the number of reads that contributed to it are specified.
@@ -174,7 +224,7 @@ Tomato spotted wilt orthotospovirus	OM112202	1	contig_4
 In this mode, the output from Rattle will be saved under **clustering/rattle/SampleName_transcriptome.fq**. The number of reads contributing to each clusters is listed in the header. The amplicon of interest is usually amongst the most abundant clusters (i.e. the ones represented by the most reads). A fasta file of the clusters created by Rattle will be saved under the **SampleName/clustering/rattle/SampleName_rattle.fasta** file. This will only retain the  names of the clusters. The final cap3-collapsed clusters can be found in the **SampleName/clustering/cap3/SampleName_clustering.fasta** file. If cap3 collapsed clusters, they will be referred as **Contig_number** in the fasta file. Uncollapsed clusters names will remain unaltered (i.e. **cluster_number**).
 
 ## Blast to reference mode
-In this mode, the reads are alighned directly to a reference file to generate an indexed bam file which will be saved under **SampleName/mapping/SampleName_aln.sorted.bam**. A **SampleName/coverage.txt** file is also included which provides a table of coverage as a tabulated text file. Please refer to [the samtools coverage page](http://www.htslib.org/doc/samtools-coverage.html) for detailed description. 
+In this mode, the reads are alighned directly to a reference file to generate an indexed bam file which will be saved under **SampleName/mapping/SampleName_aln.sorted.bam**. A **SampleName/coverage.txt** file is also included which provides a table of coverage as a tabulated text file. Please refer to [Samtools coverage](http://www.htslib.org/doc/samtools-coverage.html) for detailed description. 
 
 The tabulated form uses the following headings:
 | headings | description |
