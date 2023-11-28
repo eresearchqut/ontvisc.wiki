@@ -125,7 +125,7 @@ If a final primer check was performed, then a **SampleName_assembly_filtered.fa*
 
 If a blast homology search of the contigs was performed against a database, the results will be saved under the **assembly/blastn** folder.
 All the top hits derived for each contig are listed under the file **SampleName_assembly_blastn_top_hits.txt**. This file contains the following 26 columns:
-
+```
 - qseqid
 - sgi
 - sacc
