@@ -5,7 +5,7 @@
   # Check for presence of adapters.
   # Perform a direct read homology search using megablast against a viral database.
 
-  nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+  nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                               --adapter_trimming \
                               --analysis_mode read_classification \
                               --megablast \
@@ -22,7 +22,7 @@
   # The blast search will be split into several jobs, containing 10,000 reads each, that will run in parallel. 
   # The pipeline will use 8 cpus when running the blast process.
 
-  nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+  nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                               --adapter_trimming \
                               --analysis_mode read_classification \
                               --megablast \
@@ -38,7 +38,7 @@
   # Perform a direct taxonomic read classification using Kraken2 and Kaiju. 
   # You will need to download Kraken2 index (e.g. PlusPFP) and Kaiju indexes (e.g. kaiju_db_rvdb).
 
-  nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+  nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                               --adapter_trimming \
                               --analysis_mode read_classification \
                               --kraken2 \
@@ -56,7 +56,7 @@
   # Filter reads against reference host
   # Perform a direct read homology search using megablast and the NCBI NT database.
   # Perform a direct taxonomic read classification using Kraken2 and Kaiju.
-  nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+  nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                               --adapter_trimming \
                               --host_filtering \
                               --host_fasta /path/to/host/fasta/file \

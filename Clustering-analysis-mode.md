@@ -7,7 +7,7 @@ Set the parameter ```--rattle_clustering_options '--rna'``` and ```--rattle_poli
 
 Example in which all reads will be retained during the clustering step:
 ```
-nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                             --analysis_mode clustering \
                             --rattle_clustering_options '--raw' \
                             --blast_threads 8 \
@@ -16,7 +16,7 @@ nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
 
 Example in which reads are first quality filtered using the tool chopper (only reads with a Phread average quality score above 10 are retained). Then for the clustering step, only reads ranging between 500 and 2000 bp will be retained:
 ```
-nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                             --qual_filt --qual_filt_method chopper --chopper_options '-q 10' \
                             --analysis_mode clustering \
                             --rattle_clustering_options '--lower-length 500 --upper-length 2000' \

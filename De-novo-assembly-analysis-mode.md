@@ -14,7 +14,7 @@ If the data analysed was derived using RACE reactions, a final primer check can 
   # Check for the presence of adapters
   # Perform de novo assembly with Canu
   # Blast the resulting contigs to a reference.
-  nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+  nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                               --adapter_trimming \
                               --analysis_mode denovo_assembly --canu \
                               --canu_options 'useGrid=false' \
@@ -34,7 +34,7 @@ If the data analysed was derived using RACE reactions, a final primer check can 
   ```
   # Perform de novo assembly with Flye
   # Blast the resulting contigs to a reference.
-  nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+  nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                               --analysis_mode denovo_assembly --flye \
                               --flye_options '--genome-size 0.01m --meta' \
                               --flye_mode 'nano-raw' \

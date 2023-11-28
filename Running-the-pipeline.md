@@ -1,12 +1,12 @@
 - Run the command:
   ```
-  nextflow run maelyg/ontvisc -profile {singularity, docker} --samplesheet index.csv
+  nextflow run eresearchqut/ontvisc -profile {singularity, docker} --samplesheet index.csv
   ```
   The first time the command runs, it will download the pipeline into your assets.  
 
   The source code can also be downloaded directly from GitHub using the git command:
   ```
-  git clone https://github.com/maelyg/ontvisc.git
+  git clone https://github.com/eresearchqut/ontvisc.git
   ```
 
 - Provide an index.csv file.  
@@ -24,7 +24,7 @@
 
 - Specify a profile:
   ```
-  nextflow run maelyg/ontvisc -profile {singularity, docker} --samplesheet index_example.csv
+  nextflow run eresearchqut/ontvisc -profile {singularity, docker} --samplesheet index_example.csv
   ```
   setting the profile parameter to one of ```docker``` or ```singularity``` to suit your environment.
   
@@ -32,7 +32,7 @@
 
 - To set additional parameters, you can either include these in your nextflow run command:
   ```
-  nextflow run maelyg/ontvisc -profile {singularity, docker} --samplesheet index_example.csv --adapter_trimming
+  nextflow run eresearchqut/ontvisc -profile {singularity, docker} --samplesheet index_example.csv --adapter_trimming
   ```
   or set them to true in the nextflow.config file.
   ```
@@ -43,7 +43,7 @@
 
 - A test is provided to check if the pipeline was successfully installed. The test.fastq.gz file is derived from of a plant infected with Miscanthus sinensis mosaic virus. To use the test, run the following command, selecting the adequate profile (singularity/docker):
   ```
-  nextflow run maelyg/ontvisc -profile test,{singularity, docker}
+  nextflow run eresearchqut/ontvisc -profile test,{singularity, docker}
   ```
 The test requires 2 cpus at least 16Gb of memory to run and can be executed locally.  
 

@@ -3,7 +3,7 @@ In the map2ref analysis mode, the reads are mapped to a reference fata file prov
 
 Example:
 ```
-nextflow run maelyg/ontvisc -resume -profile {singularity, docker} \
+nextflow run eresearchqut/ontvisc -resume -profile {singularity, docker} \
                             --merge \
                             --analysis_mode map2ref \
                             --reference /path/to/reference.fasta
