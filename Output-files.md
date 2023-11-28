@@ -199,6 +199,7 @@ An example of table is included below:
 An ASCII-art histogram called **SampleName_histogram** is also available to visualise coverage along the genome. The same statistics reported in the coverage.txt file are found on the right hand side of the histogram.  
 An example is provided below:
 
+```
 AobVX (6.8Kbp)
 >  90.00% |::::::::::::::::::::::::::::::::::::::::::::::::::| Number of reads: 18893
 >  80.00% |::::::::::::::::::::::::::::::::::::::::::::::::::|     (7 filtered)
@@ -211,7 +212,7 @@ AobVX (6.8Kbp)
 >  10.00% |::::::::::::::::::::::::::::::::::::::::::::::::::| Histo bin width: 136bp
 >   0.00% |::::::::::::::::::::::::::::::::::::::::::::::::::| Histo max bin:   100%
           1        1.4K      2.7K      4.1K      5.4K       6.8K  
-
+```
 
 ## Results folder structure
 ```
