@@ -174,19 +174,19 @@ Tomato spotted wilt orthotospovirus	OM112202	1	contig_4
 In this mode, the output from Rattle will be saved under **clustering/rattle/SampleName_transcriptome.fq**. The number of reads contributing to each clusters is listed in the header. The amplicon of interest is usually amongst the most abundant clusters (i.e. the ones represented by the most reads). A fasta file of the clusters created by Rattle will be saved under the **SampleName/clustering/rattle/SampleName_rattle.fasta** file. This will only retain the  names of the clusters. The final cap3-collapsed clusters can be found in the **SampleName/clustering/cap3/SampleName_clustering.fasta** file. If cap3 collapsed clusters, they will be referred as **Contig_number** in the fasta file. Uncollapsed clusters names will remain unaltered (i.e. **cluster_number**).
 
 ## Blast to reference mode
-In this mode, the reads are alighned directly to a reference file to generate an indexed bam file which will be saved under **SampleName/mapping/SampleName_aln.sorted.bam**. A **SampleName/coverage.txt** file is also included which provides a table of coverage as a tabulated text file. PLease refer to [the samtools coverage page](http://www.htslib.org/doc/samtools-coverage.html) for detailed description. 
+In this mode, the reads are alighned directly to a reference file to generate an indexed bam file which will be saved under **SampleName/mapping/SampleName_aln.sorted.bam**. A **SampleName/coverage.txt** file is also included which provides a table of coverage as a tabulated text file. Please refer to [the samtools coverage page](http://www.htslib.org/doc/samtools-coverage.html) for detailed description. 
 
 The tabulated form uses the following headings:
 ```
-rname	Reference name / chromosome matching the headers provided in the fasta file.
-startpos	Start position
-endpos	End position (or sequence length)
-numreads	Number reads aligned to the region (after filtering)
-covbases	Number of covered bases with depth >= 1
-coverage	Percentage of covered bases [0..100]
-meandepth	Mean depth of coverage
-meanbaseq	Mean baseQ in covered region
-meanmapq	Mean mapQ of selected reads
+rname		Reference name / chromosome matching the headers provided in the fasta file.
+startpos		Start position
+endpos		End position (or sequence length)
+numreads		Number reads aligned to the region (after filtering)
+covbases		Number of covered bases with depth >= 1
+coverage		Percentage of covered bases [0..100]
+meandepth		Mean depth of coverage
+meanbaseq		Mean baseQ in covered region
+meanmapq		Mean mapQ of selected reads
 ```
 
 An example of table is included below:
