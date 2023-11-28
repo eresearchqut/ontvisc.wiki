@@ -177,17 +177,16 @@ In this mode, the output from Rattle will be saved under **clustering/rattle/Sam
 In this mode, the reads are alighned directly to a reference file to generate an indexed bam file which will be saved under **SampleName/mapping/SampleName_aln.sorted.bam**. A **SampleName/coverage.txt** file is also included which provides a table of coverage as a tabulated text file. Please refer to [the samtools coverage page](http://www.htslib.org/doc/samtools-coverage.html) for detailed description. 
 
 The tabulated form uses the following headings:
-```
-rname		Reference name / chromosome matching the headers provided in the fasta file.
-startpos		Start position
-endpos		End position (or sequence length)
-numreads		Number reads aligned to the region (after filtering)
-covbases		Number of covered bases with depth >= 1
-coverage		Percentage of covered bases [0..100]
-meandepth		Mean depth of coverage
-meanbaseq		Mean baseQ in covered region
-meanmapq		Mean mapQ of selected reads
-```
+
+| rname | Reference name / chromosome matching the headers provided in the fasta file |
+| startpos | Start position |
+| endpos | End position (or sequence length) |
+| numreads | Number reads aligned to the region (after filtering) |
+| covbases | Number of covered bases with depth >= 1 |
+| coverage | Percentage of covered bases [0..100] |
+| meandepth | Mean depth of coverage |
+| meanbaseq | Mean baseQ in covered region |
+| meanmapq | Mean mapQ of selected reads |
 
 An example of table is included below:
 
