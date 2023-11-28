@@ -171,7 +171,7 @@ Tomato spotted wilt orthotospovirus	OM112202	1	contig_4
 ```
 
 ## Clustering mode
-In this mode, the clusters created by Rattle will be saved under the **clustering/rattle/SampleName_rattle.fasta** file and the final cap3-collapsed clusters can be found in the **clustering/cap3/SampleName_clustering.fasta** file.
+In this mode, the output from Rattle will be saved under **clustering/rattle/SampleName_transcriptome.fq**. The number of reads contributing to each clusters is listed in the header. The amplicon of interest is usually amongst the most abundant clusters (i.e. the ones represented by the most reads). A fasta file of the clusters created by Rattle will be saved under the **clustering/rattle/SampleName_rattle.fasta** file. This will only retain the cluster names. The final cap3-collapsed clusters can be found in the **clustering/cap3/SampleName_clustering.fasta** file.
 
 
 ## Blast to reference mode
